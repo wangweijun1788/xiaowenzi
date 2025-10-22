@@ -1,3 +1,4 @@
+import 'package:bisai_demo/xy_player.dart';
 import 'package:flutter/material.dart';
 
 class SencondPage extends StatelessWidget {
@@ -11,6 +12,7 @@ class SencondPage extends StatelessWidget {
 
     final result = params['index']! % images.length;
     print("获取到参数index = ${params['index']}, result = $result");
+    XYAudioPlayer.playZhongJiangAudio();
     return Scaffold(
       appBar: AppBar(title: Text('')),
       body: Center(child: Image.asset('assets/${images[result]}')),
