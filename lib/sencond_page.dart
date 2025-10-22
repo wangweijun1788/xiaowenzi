@@ -6,7 +6,7 @@ class SencondPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final images = ['hand_drawn_map.jpg', 'travel_map.jpg', 'virtual_screen.jpg'];
+    final images = ['hand_drawn_map.jpg', 'travel_map.jpg', 'virtual_screen.jpg', 'virtual_screen2.jpg'];
 
     final params = ModalRoute.of(context)!.settings.arguments as Map<String, int>;
 

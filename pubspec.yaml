@@ -36,7 +36,6 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   window_size:
-    # 音乐播放插件，支持本地和网络音频
   audioplayers:
 
 dev_dependencies:
