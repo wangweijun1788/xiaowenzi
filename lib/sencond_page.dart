@@ -11,6 +11,9 @@ class SencondPage extends StatelessWidget {
 
     final result = params['index']! % images.length;
     print("获取到参数index = ${params['index']}, result = $result");
-    return Scaffold(body: Center(child: Image.asset('assets/${images[result]}')));
+    return Scaffold(
+      appBar: AppBar(title: Text('')),
+      body: Center(child: Image.asset('assets/${images[result]}')),
+    );
   }
 }
