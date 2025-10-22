@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bisai_demo/sencond_page.dart';
+import 'package:bisai_demo/third_page.dart';
 import 'package:flutter/material.dart';
 
 import 'package:window_size/window_size.dart';
@@ -98,7 +99,7 @@ class _MyHomePageState extends State<MyHomePage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => SencondPage(),
+        builder: (context) => ThirdPage(),
         settings: RouteSettings(arguments: {'index': index}),
       ),
     );
