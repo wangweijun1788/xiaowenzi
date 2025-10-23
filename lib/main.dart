@@ -50,7 +50,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           _buildOverlay(context),
 
-          Align(child: PointerWidget(),)
+          Positioned(top: 240, left: 60, child: PointerWidget()),
         ],
       ),
     );
