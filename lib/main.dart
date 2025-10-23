@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:bisai_demo/pointer_widget.dart';
 import 'package:bisai_demo/sencond_page.dart';
 import 'package:flutter/material.dart';
 
@@ -45,9 +46,11 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Stack(
         children: [
           // 要注意BoxFit.cover
-          Image.asset('assets/virtual_screen3.jpg', width: screenWidth, height: screenHeight, fit: BoxFit.cover,),
+          Image.asset('assets/navigation.jpg', width: screenWidth, height: screenHeight, fit: BoxFit.cover,),
 
           _buildOverlay(context),
+
+          Align(child: PointerWidget(),)
         ],
       ),
     );
