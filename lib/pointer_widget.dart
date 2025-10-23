@@ -17,7 +17,7 @@ class _PointerWidgetState extends State<PointerWidget> with SingleTickerProvider
     // 动画控制器：周期为2秒，不断往复
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1000),
+      duration: const Duration(milliseconds: 800),
     )..repeat(reverse: true);
 
     // 平滑的上下浮动曲线
@@ -46,7 +46,7 @@ class _PointerWidgetState extends State<PointerWidget> with SingleTickerProvider
       child: Image.asset(
         'assets/indicator.jpg', // 你自己的本地图片路径
         width: 50,
-        height: 50,
+        height: 74.8,
       ),
     );
   }
