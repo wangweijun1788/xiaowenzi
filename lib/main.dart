@@ -42,6 +42,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // 按照你的手机来
     print('build screenWidth =$screenWidth, screenHeight=$screenHeight, density = $density');
     return Scaffold(
+      backgroundColor: Colors.black,
       // appBar: AppBar(title: Text('主页')),
       body: Stack(
         children: [
@@ -50,7 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           _buildOverlay(context),
 
-          Positioned(top: 240, left: 60, child: PointerWidget()),
+          Positioned(top: 260, left: 85, child: PointerWidget()),
         ],
       ),
     );
