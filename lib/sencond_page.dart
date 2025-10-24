@@ -1,3 +1,4 @@
+import 'package:bisai_demo/third_page.dart';
 import 'package:bisai_demo/viewpager_image.dart';
 import 'package:bisai_demo/xy_player.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,8 @@ class SencondPage extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () {
-                  jumpViewpage(context, index);
+                  // jumpViewpage(context, index);
+                  jumpThirdPage(context, index);
                 },
                 child: Center(
                   child: Image.asset(
@@ -55,6 +57,34 @@ class SencondPage extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  void jumpThirdPage(context, index) {
+    String imagePath = '';
+    switch (index) {
+      case 0:
+        imagePath = 'assets/zhiwei_content.jpg';
+        break;
+      case 1:
+        imagePath = 'assets/wufeng_content.jpg';
+        break;
+      case 2:
+        imagePath = 'assets/wenxiang_content.jpg';
+        break;
+      case 3:
+        imagePath = 'assets/lingyun_content.jpg';
+        break;
+      case 4:
+        imagePath = 'assets/guanzhi_content.jpg';
+        break;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ThirdPage(imagePath: imagePath),
+        // settings: RouteSettings(arguments: {'index': index}),
       ),
     );
   }
