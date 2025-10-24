@@ -1,3 +1,4 @@
+import 'package:bisai_demo/viewpager_image.dart';
 import 'package:bisai_demo/xy_player.dart';
 import 'package:flutter/material.dart';
 
@@ -32,17 +33,32 @@ class SencondPage extends StatelessWidget {
           Container(color: Colors.orange, height: statusBarHeight, width: double.infinity,),
           Stack(
             children: [
-              Center(
-                child: Image.asset(
-                  'assets/${images[result]}',
-                  width: screenWidth,
-                  height: screenHeight-statusBarHeight,
-                  fit: BoxFit.fill,
+              InkWell(
+                onTap: () {
+                  jumpViewpage(context);
+                },
+                child: Center(
+                  child: Image.asset(
+                    'assets/${images[result]}',
+                    width: screenWidth,
+                    height: screenHeight-statusBarHeight,
+                    fit: BoxFit.fill,
+                  ),
                 ),
               ),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  void jumpViewpage(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ViewpagerImage(),
+        // settings: RouteSettings(arguments: {'index': index}),
       ),
     );
   }
