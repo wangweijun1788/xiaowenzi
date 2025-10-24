@@ -36,31 +36,50 @@ class _ViewpagerImageState extends State<ViewpagerImage> {
               return Image.asset('assets/${images[pageIndex]}');
             },
           ),
-          Positioned(
-            top: 0,
-            bottom: 0,
+          Align(
+            alignment: Alignment.centerLeft,
             child: InkWell(
               child: Image.asset('assets/left_arrow.png', width: 41.5, height: 41),
               onTap: () {
                 if (_pageController.hasClients) {
-                  pageIndex = pageIndex - 1;
-                  _pageController.animateToPage(
-                    pageIndex,
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.easeInOut,
-                  );
+                  if (pageIndex > 0) {
+                    pageIndex = pageIndex - 1;
+                    _pageController.animateToPage(
+                      pageIndex,
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeInOut,
+                    );
+                  }
+
                 }
               },
             ),
           ),
-          Positioned(
-            top: 0,
-            bottom: 0,
-            right: 0,
-            child: Image.asset('assets/right_arrow.png', width: 41.5, height: 41),
+
+
+          Align(
+            alignment: Alignment.centerRight,
+            child: InkWell(
+              child: Image.asset('assets/right_arrow.png', width: 41.5, height: 41),
+              onTap: () {
+                if (_pageController.hasClients) {
+                  if (pageIndex < images.length-1) {
+                    pageIndex = pageIndex + 1;
+                    _pageController.animateToPage(
+                      pageIndex,
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeInOut,
+                    );
+                  }
+                }
+              },
+            ),
           ),
         ],
       ),
     );
   }
+
+
+
 }
