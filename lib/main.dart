@@ -74,7 +74,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the first one
           Positioned(
-            top: 290.w,
+            top: 258.w,
             left: 94.w,
             child: PointerWidget(
               onClick: () {
@@ -85,8 +85,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the second one
           Positioned(
-            top: 286.w,
-            right: 72.w,
+            top: 250.w,
+            right: 88.w,
             child: PointerWidget(
               onClick: () {
                 jump(1);
@@ -96,8 +96,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the third one
           Positioned(
-            top: 402.w,
-            right: 130.w,
+            top: 370.w,
+            right: 136.w,
             child: PointerWidget(
               onClick: () {
                 jump(2);
@@ -107,8 +107,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the fourth one
           Positioned(
-            top: 506.w,
-            left: 92.w,
+            top: 478.w,
+            left: 96.w,
             child: PointerWidget(
               onClick: () {
                 jump(3);
@@ -118,7 +118,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the five
           Positioned(
-            bottom: 229.w,
+            bottom: 236.w,
             right: 160.w,
             child: PointerWidget(
               onClick: () {
