@@ -10,7 +10,13 @@ class SencondPage extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
 
-    final images = ['role_list.jpg'];
+    final images = [
+      'zhiwei_role_list.jpg',
+      'wufeng_role_list.jpg',
+      'wenxiang_role_list.jpg',
+      'lingyun_role_list.jpg',
+      'guanzhi_role_list.jpg',
+    ];
     final params = ModalRoute.of(context)!.settings.arguments as Map<String, int>;
     final result = params['index']! % images.length;
     print('index = ${params['index']}, result = $result');
@@ -18,14 +24,17 @@ class SencondPage extends StatelessWidget {
     return Scaffold(
       // appBar: AppBar(title: Text('')),
       body: Column(
-
         children: [
           // Container(color: Colors.orange, height: 24, width: double.infinity,),
-
           Stack(
             children: [
               Center(
-                child: Image.asset('assets/${images[result]}', width: screenWidth, height: screenHeight, fit: BoxFit.cover),
+                child: Image.asset(
+                  'assets/${images[result]}',
+                  width: screenWidth,
+                  height: screenHeight,
+                  fit: BoxFit.cover,
+                ),
               ),
             ],
           ),

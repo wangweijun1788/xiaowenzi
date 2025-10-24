@@ -48,6 +48,8 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
+    // 通过 MediaQuery 获取状态栏高度
+    final double statusBarHeight = MediaQuery.of(context).padding.top;
     // 单位是dp, 密度是
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
@@ -55,7 +57,7 @@ class _MyHomePageState extends State<MyHomePage> {
     double density = MediaQuery.of(context).devicePixelRatio;
     // build screenWidth =392.72727272727275, screenHeight=872.7272727272727, density = 2.75
     // 按照你的手机来
-    print('build screenWidth =$screenWidth, screenHeight=$screenHeight, density = $density');
+    print('build screenWidth =$screenWidth, screenHeight=$screenHeight, density = $density, statusBarHeight=$statusBarHeight');
     return Scaffold(
       backgroundColor: Colors.black,
       // appBar: AppBar(title: Text('主页')),
