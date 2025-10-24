@@ -20,20 +20,24 @@ class SencondPage extends StatelessWidget {
     final params = ModalRoute.of(context)!.settings.arguments as Map<String, int>;
     final result = params['index']! % images.length;
     print('index = ${params['index']}, result = $result');
+    // 通过 MediaQuery 获取状态栏高度
+    final double statusBarHeight = MediaQuery.of(context).padding.top;
+
     // XYAudioPlayer.playZhongJiangAudio();
     return Scaffold(
       // appBar: AppBar(title: Text('')),
       body: Column(
         children: [
-          // Container(color: Colors.orange, height: 24, width: double.infinity,),
+          // 状态栏背景
+          Container(color: Colors.orange, height: statusBarHeight, width: double.infinity,),
           Stack(
             children: [
               Center(
                 child: Image.asset(
                   'assets/${images[result]}',
                   width: screenWidth,
-                  height: screenHeight,
-                  fit: BoxFit.cover,
+                  height: screenHeight-statusBarHeight,
+                  fit: BoxFit.fill,
                 ),
               ),
             ],
