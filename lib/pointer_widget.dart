@@ -21,7 +21,7 @@ class _PointerWidgetState extends State<PointerWidget> with SingleTickerProvider
     )..repeat(reverse: true);
 
     // 平滑的上下浮动曲线
-    _animation = Tween<double>(begin: 0, end: -20).animate(
+    _animation = Tween<double>(begin: 0, end: -10).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
   }

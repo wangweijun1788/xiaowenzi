@@ -49,9 +49,8 @@ class _MyHomePageState extends State<MyHomePage> {
           // 要注意BoxFit.cover
           Image.asset('assets/navigation.jpg', width: screenWidth, height: screenHeight, fit: BoxFit.cover,),
 
-          _buildOverlay(context),
 
-          Positioned(top: 260, left: 85, child: PointerWidget()),
+          Positioned(top: 266, left: 85, child: PointerWidget()),
         ],
       ),
     );
