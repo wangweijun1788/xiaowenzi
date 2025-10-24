@@ -55,7 +55,11 @@ class SencondPage extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Container(color: Colors.transparent, width: 60, height: 60),
+                  child: Container(
+                    color: Colors.transparent,
+                    width: 60,
+                    height: 60,
+                  ),
                 ),
               ),
 
@@ -66,7 +70,11 @@ class SencondPage extends StatelessWidget {
                   onTap: () {
                     jumpThirdPage(context, index);
                   },
-                  child: Container(color: Colors.transparent, width: 60, height: 60),
+                  child: Container(
+                    color: Colors.transparent,
+                    width: 60,
+                    height: 60,
+                  ),
                 ),
               ),
             ],
@@ -98,63 +106,7 @@ class SencondPage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ThirdPage(imagePath: imagePath),
-        // settings: RouteSettings(arguments: {'index': index}),
-      ),
-    );
-  }
-
-  void jumpViewpage(BuildContext context, int index) {
-    List<String> images = [];
-    switch (index) {
-      case 0:
-        images.addAll([
-          'zhiwei_image_0.png',
-          'zhiwei_image_1.png',
-          'zhiwei_image_2.png',
-          'zhiwei_image_3.png',
-        ]);
-        break;
-      case 1:
-        images.addAll([
-          'wuheng_imag_0.png',
-          'wuheng_imag_1.png',
-          'wuheng_imag_2.png',
-          'wuheng_imag_3.png',
-        ]);
-        break;
-      case 2:
-        images.addAll([
-          'wenxiang_image_0.png',
-          'wenxiang_image_1.png',
-          'wenxiang_image_2.png',
-          'wenxiang_image_3.png',
-        ]);
-        break;
-      case 3:
-        images.addAll([
-          'lingyun_image_0.png',
-          'lingyun_image_1.png',
-          'lingyun_image_2.png',
-          'lingyun_image_3.png',
-        ]);
-        break;
-      case 4:
-        images.addAll([
-          'guanzhi_image_0.png',
-          'guanzhi_image_1.png',
-          'guanzhi_image_2.png',
-          'guanzhi_image_3.png',
-        ]);
-        break;
-    }
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ViewpagerImage(
-          images: images,
-        ),
+        builder: (context) => ThirdPage(imagePath: imagePath, index: index),
         // settings: RouteSettings(arguments: {'index': index}),
       ),
     );

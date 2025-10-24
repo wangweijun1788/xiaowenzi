@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 
 class ThirdPage extends StatelessWidget {
   final String imagePath;
+  final int index;
 
-  const ThirdPage({super.key, required this.imagePath});
+  const ThirdPage({super.key, required this.imagePath, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +47,76 @@ class ThirdPage extends StatelessWidget {
                   child: Container(color: Colors.transparent, width: 60, height: 60),
                 ),
               ),
+
+              Positioned(
+                top: 170,
+                child: InkWell(
+                  onTap: () {
+                    jumpViewpage(context, index);
+                  },
+                  child: Container(color: Colors.transparent, width: screenWidth, height: 220),
+                ),
+              ),
+
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  void jumpViewpage(BuildContext context, int index) {
+    List<String> images = [];
+    switch (index) {
+      case 0:
+        images.addAll([
+          'zhiwei_image_0.png',
+          'zhiwei_image_1.png',
+          'zhiwei_image_2.png',
+          'zhiwei_image_3.png',
+        ]);
+        break;
+      case 1:
+        images.addAll([
+          'wuheng_imag_0.png',
+          'wuheng_imag_1.png',
+          'wuheng_imag_2.png',
+          'wuheng_imag_3.png',
+        ]);
+        break;
+      case 2:
+        images.addAll([
+          'wenxiang_image_0.png',
+          'wenxiang_image_1.png',
+          'wenxiang_image_2.png',
+          'wenxiang_image_3.png',
+        ]);
+        break;
+      case 3:
+        images.addAll([
+          'lingyun_image_0.png',
+          'lingyun_image_1.png',
+          'lingyun_image_2.png',
+          'lingyun_image_3.png',
+        ]);
+        break;
+      case 4:
+        images.addAll([
+          'guanzhi_image_0.png',
+          'guanzhi_image_1.png',
+          'guanzhi_image_2.png',
+          'guanzhi_image_3.png',
+        ]);
+        break;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ViewpagerImage(
+          images: images,
+        ),
+        // settings: RouteSettings(arguments: {'index': index}),
       ),
     );
   }
