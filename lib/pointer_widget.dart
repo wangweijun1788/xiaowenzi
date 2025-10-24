@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PointerWidget extends StatefulWidget {
   final void Function()? onClick;
@@ -48,8 +49,8 @@ class _PointerWidgetState extends State<PointerWidget> with SingleTickerProvider
         onTap: widget.onClick,
         child: Image.asset(
           'assets/indicator.jpg', // 你自己的本地图片路径
-          width: 37.5,
-          height: 57,
+          width: 30.w,
+          height: 45.w,
         ),
       ),
     );

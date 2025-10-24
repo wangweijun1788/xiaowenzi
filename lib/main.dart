@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:bisai_demo/pointer_widget.dart';
 import 'package:bisai_demo/sencond_page.dart';
 import 'package:flutter/material.dart';
@@ -13,10 +13,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    return ScreenUtilInit(
+      minTextAdapt: true,
+      designSize: const Size(412, 915),
+      // 设计图的尺寸
+      splitScreenMode: true,
+
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Flutter Demo',
+          theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+          home: child,
+        );
+      },
+      child: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
@@ -51,12 +62,55 @@ class _MyHomePageState extends State<MyHomePage> {
 
           // the first one
           Positioned(
-            top: 266,
-            left: 85,
+            top: 290.w,
+            left: 94.w,
             child: PointerWidget(
               onClick: () {
-                print('first clikc');
                 jump(0);
+              },
+            ),
+          ),
+
+          // the second one
+          Positioned(
+            top: 286.w,
+            right: 72.w,
+            child: PointerWidget(
+              onClick: () {
+                jump(1);
+              },
+            ),
+          ),
+
+          // the third one
+          Positioned(
+            top: 402.w,
+            right: 130.w,
+            child: PointerWidget(
+              onClick: () {
+                jump(2);
+              },
+            ),
+          ),
+
+          // the fourth one
+          Positioned(
+            top: 506.w,
+            left: 92.w,
+            child: PointerWidget(
+              onClick: () {
+                jump(3);
+              },
+            ),
+          ),
+
+          // the five
+          Positioned(
+            bottom: 229.w,
+            right: 160.w,
+            child: PointerWidget(
+              onClick: () {
+                jump(4);
               },
             ),
           ),
