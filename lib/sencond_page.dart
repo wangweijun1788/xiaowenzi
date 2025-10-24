@@ -40,18 +40,33 @@ class SencondPage extends StatelessWidget {
           ),
           Stack(
             children: [
-              InkWell(
-                onTap: () {
-                  // jumpViewpage(context, index);
-                  jumpThirdPage(context, index);
-                },
-                child: Center(
-                  child: Image.asset(
-                    'assets/${images[index]}',
-                    width: screenWidth,
-                    height: screenHeight - statusBarHeight,
-                    fit: BoxFit.fill,
-                  ),
+              Image.asset(
+                'assets/${images[index]}',
+                width: screenWidth,
+                height: screenHeight - statusBarHeight,
+                fit: BoxFit.fill,
+              ),
+
+              // 回退
+              Positioned(
+                top: 195,
+                left: 80,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Container(color: Colors.transparent, width: 60, height: 60),
+                ),
+              ),
+
+              Positioned(
+                top: 195,
+                right: 80,
+                child: InkWell(
+                  onTap: () {
+                    jumpThirdPage(context, index);
+                  },
+                  child: Container(color: Colors.transparent, width: 60, height: 60),
                 ),
               ),
             ],
