@@ -47,35 +47,22 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Stack(
         children: [
           // 要注意BoxFit.cover
-          Image.asset('assets/navigation.jpg', width: screenWidth, height: screenHeight, fit: BoxFit.cover,),
+          Image.asset('assets/navigation.jpg', width: screenWidth, height: screenHeight, fit: BoxFit.cover),
 
-
-          Positioned(top: 266, left: 85, child: PointerWidget()),
+          // the first one
+          Positioned(
+            top: 266,
+            left: 85,
+            child: PointerWidget(
+              onClick: () {
+                print('first clikc');
+                jump(0);
+              },
+            ),
+          ),
         ],
       ),
     );
-  }
-
-  Widget _buildOverlay(BuildContext context) {
-    return GridView.builder(
-      padding: EdgeInsets.only(top: 46, bottom: 0, left: 25, right: 25),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3, // 每行3个
-        childAspectRatio: 1, // 宽高比
-      ),
-      itemCount: 12,
-      itemBuilder: (context, index) {
-        return InkWell(
-          onTap: () {
-            print('index = $index');
-            jump(index);
-          },
-          child: Container(color: Colors.transparent),
-        );
-      },
-    );
-
-    /**/
   }
 
   void jump(int index) {

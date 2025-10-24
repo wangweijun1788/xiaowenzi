@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class PointerWidget extends StatefulWidget {
-  const PointerWidget({super.key});
+  final void Function()? onClick;
+  const PointerWidget({super.key, this.onClick});
 
   @override
   State<PointerWidget> createState() => _PointerWidgetState();
@@ -43,10 +44,13 @@ class _PointerWidgetState extends State<PointerWidget> with SingleTickerProvider
           child: child,
         );
       },
-      child: Image.asset(
-        'assets/indicator.jpg', // 你自己的本地图片路径
-        width: 37.5,
-        height: 57,
+      child: InkWell(
+        onTap: widget.onClick,
+        child: Image.asset(
+          'assets/indicator.jpg', // 你自己的本地图片路径
+          width: 37.5,
+          height: 57,
+        ),
       ),
     );
   }
