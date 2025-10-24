@@ -18,9 +18,11 @@ class SencondPage extends StatelessWidget {
       'lingyun_role_list.jpg',
       'guanzhi_role_list.jpg',
     ];
-    final params = ModalRoute.of(context)!.settings.arguments as Map<String, int>;
-    final result = params['index']! % images.length;
-    print('index = ${params['index']}, result = $result');
+    final params =
+        ModalRoute.of(context)!.settings.arguments as Map<String, int>;
+    final index = params['index']!;
+    // final result =  % images.length;
+    // print('index = ${params['index']}, result = $result');
     // 通过 MediaQuery 获取状态栏高度
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
@@ -30,18 +32,22 @@ class SencondPage extends StatelessWidget {
       body: Column(
         children: [
           // 状态栏背景
-          Container(color: Colors.orange, height: statusBarHeight, width: double.infinity,),
+          Container(
+            color: Colors.orange,
+            height: statusBarHeight,
+            width: double.infinity,
+          ),
           Stack(
             children: [
               InkWell(
                 onTap: () {
-                  jumpViewpage(context);
+                  jumpViewpage(context, index);
                 },
                 child: Center(
                   child: Image.asset(
-                    'assets/${images[result]}',
+                    'assets/${images[index]}',
                     width: screenWidth,
-                    height: screenHeight-statusBarHeight,
+                    height: screenHeight - statusBarHeight,
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -53,11 +59,57 @@ class SencondPage extends StatelessWidget {
     );
   }
 
-  void jumpViewpage(BuildContext context) {
+  void jumpViewpage(BuildContext context, int index) {
+    List<String> images = [];
+    switch (index) {
+      case 0:
+        images.addAll([
+          'zhiwei_image_0.png',
+          'zhiwei_image_1.png',
+          'zhiwei_image_2.png',
+          'zhiwei_image_3.png',
+        ]);
+        break;
+      case 1:
+        images.addAll([
+          'wuheng_imag_0.png',
+          'wuheng_imag_1.png',
+          'wuheng_imag_2.png',
+          'wuheng_imag_3.png',
+        ]);
+        break;
+      case 2:
+        images.addAll([
+          'wenxiang_image_0.png',
+          'wenxiang_image_1.png',
+          'wenxiang_image_2.png',
+          'wenxiang_image_3.png',
+        ]);
+        break;
+      case 3:
+        images.addAll([
+          'lingyun_image_0.png',
+          'lingyun_image_1.png',
+          'lingyun_image_2.png',
+          'lingyun_image_3.png',
+        ]);
+        break;
+      case 4:
+        images.addAll([
+          'guanzhi_image_0.png',
+          'guanzhi_image_1.png',
+          'guanzhi_image_2.png',
+          'guanzhi_image_3.png',
+        ]);
+        break;
+    }
+
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ViewpagerImage(),
+        builder: (context) => ViewpagerImage(
+          images: images,
+        ),
         // settings: RouteSettings(arguments: {'index': index}),
       ),
     );

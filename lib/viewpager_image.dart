@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ViewpagerImage extends StatefulWidget {
-  ViewpagerImage({super.key});
+  final List<String> images;
+  ViewpagerImage({super.key, required this.images});
 
   @override
   State<ViewpagerImage> createState() => _ViewpagerImageState();
 }
 
 class _ViewpagerImageState extends State<ViewpagerImage> {
-  final images = ['zhiwei_image_0.png', 'zhiwei_image_1.png', 'zhiwei_image_2.png', 'zhiwei_image_3.png'];
+
 
   final PageController _pageController = PageController();
 
@@ -28,12 +29,12 @@ class _ViewpagerImageState extends State<ViewpagerImage> {
         children: [
           PageView.builder(
             controller: _pageController,
-            itemCount: images.length,
+            itemCount: widget.images.length,
             onPageChanged: (index) {
               pageIndex = index;
             },
             itemBuilder: (context, pageIndex) {
-              return Image.asset('assets/${images[pageIndex]}');
+              return Image.asset('assets/${widget.images[pageIndex]}');
             },
           ),
           Align(
@@ -63,7 +64,7 @@ class _ViewpagerImageState extends State<ViewpagerImage> {
               child: Image.asset('assets/right_arrow.png', width: 41.5, height: 41),
               onTap: () {
                 if (_pageController.hasClients) {
-                  if (pageIndex < images.length-1) {
+                  if (pageIndex < widget.images.length-1) {
                     pageIndex = pageIndex + 1;
                     _pageController.animateToPage(
                       pageIndex,
