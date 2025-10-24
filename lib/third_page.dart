@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 class ThirdPage extends StatelessWidget {
   final String imagePath;
+
   const ThirdPage({super.key, required this.imagePath});
 
   @override
@@ -28,16 +29,21 @@ class ThirdPage extends StatelessWidget {
           ),
           Stack(
             children: [
-              InkWell(
-                onTap: () {
-                },
-                child: Center(
-                  child: Image.asset(
-                    imagePath,
-                    width: screenWidth,
-                    height: screenHeight - statusBarHeight,
-                    fit: BoxFit.fill,
-                  ),
+              Image.asset(
+                imagePath,
+                width: screenWidth,
+                height: screenHeight - statusBarHeight,
+                fit: BoxFit.fill,
+              ),
+
+              Positioned(
+                top: 65,
+                left: 16,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Container(color: Colors.transparent, width: 60, height: 60),
                 ),
               ),
             ],
