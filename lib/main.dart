@@ -6,8 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 void main() {
-  // WidgetsFlutterBinding.ensureInitialized();
-  // SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: []);
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 设置背景透明的状态栏，时间, 电量依然存在
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent, // 透明
+    statusBarIconBrightness: Brightness.light, // 状态栏图标为深色（适合浅色背景）
+    statusBarBrightness: Brightness.light, // iOS 状态栏文字颜色
+  ));
 
   runApp(const MyApp());
 }
