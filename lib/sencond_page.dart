@@ -6,16 +6,29 @@ class SencondPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final images = ['hand_drawn_map.jpg', 'travel_map.jpg', 'virtual_screen.jpg', 'virtual_screen2.jpg', 'virtual_screen3.jpg'];
+    // 单位是dp, 密度是
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+
+    final images = ['role_list.jpg'];
     final params = ModalRoute.of(context)!.settings.arguments as Map<String, int>;
     final result = params['index']! % images.length;
     print('index = ${params['index']}, result = $result');
     // XYAudioPlayer.playZhongJiangAudio();
     return Scaffold(
-      appBar: AppBar(title: Text('')),
-      body: Stack(
+      // appBar: AppBar(title: Text('')),
+      body: Column(
+
         children: [
-          Center(child: Image.asset('assets/${images[result]}')),
+          // Container(color: Colors.orange, height: 24, width: double.infinity,),
+
+          Stack(
+            children: [
+              Center(
+                child: Image.asset('assets/${images[result]}', width: screenWidth, height: screenHeight, fit: BoxFit.cover),
+              ),
+            ],
+          ),
         ],
       ),
     );
