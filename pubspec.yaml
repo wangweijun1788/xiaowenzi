@@ -37,6 +37,10 @@ dependencies:
 
   audioplayers:
   flutter_screenutil:
+#  image_gallery_saver:
+  image_gallery_saver_plus:
+  permission_handler:
+  device_info_plus:
 
 dev_dependencies:
   flutter_test:

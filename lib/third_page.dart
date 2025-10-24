@@ -44,20 +44,70 @@ class ThirdPage extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Container(color: Colors.transparent, width: 60, height: 60),
+                  child: Container(
+                    color: Colors.transparent,
+                    width: 60,
+                    height: 60,
+                  ),
                 ),
               ),
 
               Positioned(
                 top: 170,
-                child: InkWell(
-                  onTap: () {
-                    jumpViewpage(context, index);
-                  },
-                  child: Container(color: Colors.transparent, width: screenWidth, height: 220),
+                child: SizedBox(
+                  width: screenWidth,
+                  height: 220,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                child: Container(color: Colors.transparent),
+                                onTap: () {
+                                  jumpViewpage(context, index, 0);
+                                },
+                              ),
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                child: Container(color: Colors.transparent),
+                                onTap: () {
+                                  jumpViewpage(context, index, 1);
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                child: Container(color: Colors.transparent),
+                                onTap: () {
+                                  jumpViewpage(context, index, 2);
+                                },
+                              ),
+                            ),
+                            Expanded(
+                              child: InkWell(
+                                child: Container(color: Colors.transparent),
+                                onTap: () {
+                                  jumpViewpage(context, index, 3);
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-
             ],
           ),
         ],
@@ -65,7 +115,9 @@ class ThirdPage extends StatelessWidget {
     );
   }
 
-  void jumpViewpage(BuildContext context, int index) {
+  //
+
+  void jumpViewpage(BuildContext context, int index, int imageIndex) {
     List<String> images = [];
     switch (index) {
       case 0:
@@ -113,9 +165,7 @@ class ThirdPage extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ViewpagerImage(
-          images: images,
-        ),
+        builder: (context) => ViewpagerImage(images: images, imageIndex: imageIndex),
         // settings: RouteSettings(arguments: {'index': index}),
       ),
     );
