@@ -98,8 +98,7 @@ class _ViewpagerImageState extends State<ViewpagerImage> {
             ),
           ),
 
-          //
-          Positioned(
+          /*Positioned(
             bottom: 100, // 距离底部 30
             left: 0,
             right: 0,
@@ -111,16 +110,11 @@ class _ViewpagerImageState extends State<ViewpagerImage> {
                   height: 60,
                 ),
                 onTap: () {
-                  /*saveAssetImageToGallery(
-                    context,
-                    'assets/${widget.images[pageIndex]}',
-                  );*/
-
                   saveAssetImageToGallery(context, 'assets/${widget.images[pageIndex]}');
                 },
               ), // 替换为你自己的组件
             ),
-          ),
+          ),*/
         ],
       ),
     );
