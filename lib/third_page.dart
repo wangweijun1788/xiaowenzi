@@ -10,107 +10,89 @@ class ThirdPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 单位是dp, 密度是
-    double screenWidth = MediaQuery.of(context).size.width;
-    double screenHeight = MediaQuery.of(context).size.height;
-    // final result =  % images.length;
-    // print('index = ${params['index']}, result = $result');
-    // 通过 MediaQuery 获取状态栏高度
-    final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      // appBar: AppBar(title: Text('')),
-      body: Column(
-        children: [
-          // 状态栏背景
-          Container(
-            color: Colors.orange,
-            height: statusBarHeight,
-            width: double.infinity,
-          ),
-          Stack(
-            children: [
-              Image.asset(
-                imagePath,
-                width: screenWidth,
-                height: screenHeight - statusBarHeight,
-                fit: BoxFit.fill,
-              ),
+      backgroundColor: Colors.black,
+      body: Center(
+        child: Stack(
+          children: [
+            Image.asset(
+                imagePath
+            ),
 
-              Positioned(
-                top: 65,
-                left: 16,
-                child: InkWell(
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
-                  child: Container(
-                    color: Colors.transparent,
-                    width: 60,
-                    height: 60,
-                  ),
+            Positioned(
+              top: 46,
+              left: 6,
+              child: InkWell(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Container(
+                  color: Colors.transparent,
+                  width: 60,
+                  height: 60,
                 ),
               ),
+            ),
 
-              Positioned(
-                top: 170,
-                child: SizedBox(
-                  width: screenWidth,
-                  height: 220,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                child: Container(color: Colors.transparent),
-                                onTap: () {
-                                  jumpViewpage(context, index, 0);
-                                },
-                              ),
+            Positioned(
+              top: 136,
+              child: SizedBox(
+                width: 308,
+                height: 174,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: InkWell(
+                              child: Container(color: Colors.transparent),
+                              onTap: () {
+                                jumpViewpage(context, index, 0);
+                              },
                             ),
-                            Expanded(
-                              child: InkWell(
-                                child: Container(color: Colors.transparent),
-                                onTap: () {
-                                  jumpViewpage(context, index, 1);
-                                },
-                              ),
+                          ),
+                          Expanded(
+                            child: InkWell(
+                              child: Container(color: Colors.transparent),
+                              onTap: () {
+                                jumpViewpage(context, index, 1);
+                              },
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
+                    ),
 
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                child: Container(color: Colors.transparent),
-                                onTap: () {
-                                  jumpViewpage(context, index, 2);
-                                },
-                              ),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: InkWell(
+                              child: Container(color: Colors.transparent),
+                              onTap: () {
+                                jumpViewpage(context, index, 2);
+                              },
                             ),
-                            Expanded(
-                              child: InkWell(
-                                child: Container(color: Colors.transparent),
-                                onTap: () {
-                                  jumpViewpage(context, index, 3);
-                                },
-                              ),
+                          ),
+                          Expanded(
+                            child: InkWell(
+                              child: Container(color: Colors.transparent),
+                              onTap: () {
+                                jumpViewpage(context, index, 3);
+                              },
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
