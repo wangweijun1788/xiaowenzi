@@ -11,7 +11,7 @@ class SencondPage extends StatelessWidget {
     // 单位是dp, 密度是
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-
+    print('screenWidth = $screenWidth, screenHeight=$screenHeight');
     final images = [
       'zhiwei_role_list.jpg',
       'wufeng_role_list.jpg',
@@ -22,35 +22,23 @@ class SencondPage extends StatelessWidget {
     final params =
         ModalRoute.of(context)!.settings.arguments as Map<String, int>;
     final index = params['index']!;
-    // final result =  % images.length;
-    // print('index = ${params['index']}, result = $result');
-    // 通过 MediaQuery 获取状态栏高度
-    final double statusBarHeight = MediaQuery.of(context).padding.top;
+    
 
     // XYAudioPlayer.playZhongJiangAudio();
     return Scaffold(
       // appBar: AppBar(title: Text('')),
-      body: Column(
-        children: [
-          // 状态栏背景
-          Container(
-            color: Colors.orange,
-            height: statusBarHeight,
-            width: double.infinity,
-          ),
-          Stack(
-            children: [
-              Image.asset(
-                'assets/${images[index]}',
-                width: screenWidth,
-                height: screenHeight - statusBarHeight,
-                fit: BoxFit.fill,
-              ),
+      backgroundColor: Colors.black,
+      body: Center(
+        child: Stack(
+          children: [
+            Image.asset(
+                'assets/${images[index]}'
+            ),
 
-              // 回退
+             // 回退
               Positioned(
-                top: 195,
-                left: 80,
+                top: 150,
+                left: 50,
                 child: InkWell(
                   onTap: () {
                     Navigator.pop(context);
@@ -64,8 +52,8 @@ class SencondPage extends StatelessWidget {
               ),
 
               Positioned(
-                top: 195,
-                right: 80,
+                top: 150,
+                right: 50,
                 child: InkWell(
                   onTap: () {
                     jumpThirdPage(context, index);
@@ -77,9 +65,8 @@ class SencondPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
